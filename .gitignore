@@ -1,0 +1,7 @@
+.build/
+build/
+.superpowers/
+.DS_Store
+.swiftpm/
+# Design notes and plans: kept locally, not published
+docs/
