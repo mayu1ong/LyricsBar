@@ -38,26 +38,28 @@ LyricsBar sits in the menu bar and shows the line being sung in the song that's 
 
 ## Install
 
-Run this in Terminal:
+1. Download `LyricsBar.zip` from [Releases](../../releases/latest) and unzip it (Safari does this for you).
+2. Drag `LyricsBar.app` into your Applications folder.
+3. Double-click it. LyricsBar isn't notarized by Apple, so the first time macOS blocks it with a message that it can't verify the app. Click Done.
+4. Open System Settings → Privacy & Security and scroll down to Security. You'll see "LyricsBar was blocked". Click **Open Anyway** and confirm with your password.
+5. LyricsBar appears in the menu bar. From now on it opens normally.
 
-```bash
-curl -fsSL https://raw.githubusercontent.com/mayu1ong/LyricsBar/main/install.sh | bash
-```
-
-It downloads the latest release, puts LyricsBar in Applications and opens it. Run it again to update. The first time a song plays, macOS asks whether LyricsBar may control Music or Spotify: allow it, that's how LyricsBar reads the playback position.
+The first time a song plays, macOS asks whether LyricsBar may control Music or Spotify: allow it, that's how LyricsBar reads the playback position.
 
 <details>
-<summary>Why a command, and how to install by hand</summary>
+<summary>Why it's blocked</summary>
 
-LyricsBar isn't notarized by Apple. An app downloaded with a browser is marked as coming from the internet, and macOS refuses to open it the first time. Files downloaded with `curl` don't get that mark.
+To skip this warning, Apple requires developers to join its paid developer program and send each app to Apple for checking (notarization). LyricsBar is a free personal project and isn't notarized. All the code is here: you can read it or [build it yourself](#build-from-source).
 
-To install by hand, download `LyricsBar.zip` from [Releases](../../releases/latest), unzip it, move `LyricsBar.app` to Applications, then run:
+If you prefer Terminal, this command replaces steps 3 and 4 by removing the "downloaded from the internet" mark:
 
 ```bash
 xattr -dr com.apple.quarantine /Applications/LyricsBar.app
 ```
 
 </details>
+
+To update, download the new version, replace the old one in Applications, and repeat steps 3 and 4 once. Your settings and cache are kept.
 
 Keep it in Applications: elsewhere, menu bar managers such as Hidden Bar can't keep it visible on macOS 27.
 

@@ -38,26 +38,28 @@ LyricsBar 常驻状态栏，显示当前歌曲正在唱的那一句，跟着播�
 
 ## 安装
 
-在终端运行：
+1. 从 [Releases](../../releases/latest) 下载 `LyricsBar.zip`，解压（Safari 会自动解压）。
+2. 把 `LyricsBar.app` 拖进"应用程序"文件夹。
+3. 双击打开。因为 LyricsBar 没有经过 Apple 公证，macOS 第一次会拦下它，提示"无法验证开发者"之类的信息，点"完成"。
+4. 打开"系统设置 → 隐私与安全性"，滚到"安全性"一栏，会看到"已阻止打开 LyricsBar"，点旁边的 **仍要打开**，输入密码确认。
+5. 之后 LyricsBar 会出现在状态栏，以后直接打开就行，不会再被拦下。
 
-```bash
-curl -fsSL https://raw.githubusercontent.com/mayu1ong/LyricsBar/main/install.sh | bash
-```
-
-脚本会下载最新版本、装进"应用程序"并打开；再运行一次就是升级。第一次播放歌曲时，macOS 会询问是否允许 LyricsBar 控制"音乐"或 Spotify，请选择允许，LyricsBar 靠这个读取播放进度。
+第一次播放歌曲时，macOS 会询问是否允许 LyricsBar 控制"音乐"或 Spotify，请选择允许，LyricsBar 靠这个读取播放进度。
 
 <details>
-<summary>为什么用命令安装，以及如何手动安装</summary>
+<summary>为什么会被拦下</summary>
 
-LyricsBar 没有经过 Apple 公证。用浏览器下载的 App 会被标记为"来自互联网"，第一次打开时会被 macOS 拦下。用 `curl` 下载的文件不带这个标记。
+Apple 要求开发者付费加入开发者计划，并把 App 上传给 Apple 检查（公证），才不会在第一次打开时被拦。LyricsBar 是免费的个人项目，没有做公证。代码都在这个仓库里，你可以看源码，也可以[自己构建](#从源码构建)。
 
-手动安装：从 [Releases](../../releases/latest) 下载 `LyricsBar.zip`，解压后把 `LyricsBar.app` 拖进"应用程序"，再运行：
+如果你习惯用终端，第 3、4 步也可以换成一条命令，作用是去掉"来自互联网"的标记：
 
 ```bash
 xattr -dr com.apple.quarantine /Applications/LyricsBar.app
 ```
 
 </details>
+
+升级：下载新版本，替换"应用程序"里的旧版本，再按第 3、4 步放行一次。设置和缓存会保留。
 
 请放在"应用程序"文件夹里：放在别处时，macOS 27 上 Hidden Bar 等菜单栏管理工具无法让它保持显示。
 
