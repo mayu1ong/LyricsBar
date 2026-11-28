@@ -87,3 +87,7 @@ open build/LyricsBar.app
 ## Acknowledgements
 
 Lyrics come from [LRCLIB](https://lrclib.net) and NetEase Cloud Music, and belong to their respective owners. LyricsBar is not affiliated with Apple, Spotify or NetEase.
+
+## License
+
+The code is released under the [MIT License](LICENSE). Lyrics are not part of this project and are not covered by it.

@@ -87,3 +87,7 @@ open build/LyricsBar.app
 ## 致谢
 
 歌词来自 [LRCLIB](https://lrclib.net) 和网易云音乐，版权归各自所有者。LyricsBar 与 Apple、Spotify、网易没有关联。
+
+## 许可证
+
+代码以 [MIT 许可证](LICENSE) 发布。歌词不属于本项目，不在许可范围内。
